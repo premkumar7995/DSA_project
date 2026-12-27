@@ -1,0 +1,188 @@
+{% extends "base.html" %}
+{% block title %}DSA Performance · CampusFind{% endblock %}
+
+{% block content %}
+
+<section class="performance-page">
+
+    <div class="performance-heading">
+        <div>
+            <p class="eyebrow">ALGORITHM ANALYTICS</p>
+            <h1>DSA Performance</h1>
+            <p>Analyze the execution time and theoretical complexity of CampusFind algorithms.</p>
+        </div>
+        <div class="performance-icon">DSA</div>
+    </div>
+
+    <div class="performance-summary">
+        <div class="performance-card">
+            <span class="performance-label">Benchmark sizes</span>
+            <strong>50 · 100 · 500</strong>
+            <small>Records tested</small>
+        </div>
+
+        <div class="performance-card">
+            <span class="performance-label">Sorting algorithms</span>
+            <strong>02</strong>
+            <small>Bubble and Insertion sort</small>
+        </div>
+
+        <div class="performance-card">
+            <span class="performance-label">Searching algorithm</span>
+            <strong>01</strong>
+            <small>Linear search</small>
+        </div>
+
+        <div class="performance-card">
+            <span class="performance-label">Data structure types</span>
+            <strong>04</strong>
+            <small>List, Hash, Stack, Queue</small>
+        </div>
+    </div>
+
+    <section class="performance-section">
+        <div class="performance-section-heading">
+            <div>
+                <p class="eyebrow">BENCHMARK RESULTS</p>
+                <h2>Execution time comparison</h2>
+                <p>Measured execution time in milliseconds.</p>
+            </div>
+        </div>
+
+        <div class="performance-table-wrap">
+            <table class="performance-table">
+                <thead>
+                    <tr>
+                        <th>Input size</th>
+                        <th>Bubble sort</th>
+                        <th>Insertion sort</th>
+                        <th>Linear search</th>
+                        <th>Complexity</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for r in results %}
+                    <tr>
+                        <td>
+                            <span class="input-size">{{ r.size }}</span>
+                            <small>Records</small>
+                        </td>
+
+                        <td>
+                            <strong>{{ r.bubble_ms }}</strong>
+                            <small>ms</small>
+                        </td>
+
+                        <td>
+                            <strong>{{ r.insertion_ms }}</strong>
+                            <small>ms</small>
+                        </td>
+
+                        <td>
+                            <strong>{{ r.linear_ms }}</strong>
+                            <small>ms</small>
+                        </td>
+
+                        <td>
+                            <span class="complexity-tag">Bubble: {{ r.bubble_complexity }}</span>
+                            <span class="complexity-tag">Insertion: {{ r.insertion_complexity }}</span>
+                            <span class="complexity-tag">Linear: {{ r.linear_complexity }}</span>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="5">No benchmark results available.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <p class="performance-note">
+            Note: Execution time may vary depending on the computer and system load.
+            These measurements are experimental results, not fixed performance guarantees.
+        </p>
+    </section>
+
+    <section class="performance-section">
+        <p class="eyebrow">THEORETICAL ANALYSIS</p>
+        <h2>Data structure complexity</h2>
+        <p class="section-description">Time and space complexity of the structures used in CampusFind.</p>
+
+        <div class="complexity-cards">
+
+            <article class="complexity-card">
+                <div class="complexity-card-top">
+                    <span class="complexity-number">01</span>
+                    <span class="complexity-symbol">LL</span>
+                </div>
+                <h3>Linked List</h3>
+                <p>Stores and manages lost and found item records.</p>
+                <div class="complexity-detail">
+                    <span>Insertion at tail</span><strong>O(n)</strong>
+                    <span>Search</span><strong>O(n)</strong>
+                    <span>Deletion</span><strong>O(n)</strong>
+                    <span>Space</span><strong>O(n)</strong>
+                </div>
+            </article>
+
+            <article class="complexity-card">
+                <div class="complexity-card-top">
+                    <span class="complexity-number">02</span>
+                    <span class="complexity-symbol">HT</span>
+                </div>
+                <h3>Hash Table</h3>
+                <p>Provides quick lookup using item IDs and categories.</p>
+                <div class="complexity-detail">
+                    <span>Average lookup</span><strong>O(1)</strong>
+                    <span>Worst lookup</span><strong>O(n)</strong>
+                    <span>Insertion average</span><strong>O(1)</strong>
+                    <span>Space</span><strong>O(n)</strong>
+                </div>
+            </article>
+
+            <article class="complexity-card">
+                <div class="complexity-card-top">
+                    <span class="complexity-number">03</span>
+                    <span class="complexity-symbol">SQ</span>
+                </div>
+                <h3>Stack & Queue</h3>
+                <p>Stack supports undo; queue processes claims in FIFO order.</p>
+                <div class="complexity-detail">
+                    <span>Stack push / pop</span><strong>O(1)</strong>
+                    <span>Queue enqueue</span><strong>O(1)</strong>
+                    <span>Queue dequeue</span><strong>O(1)</strong>
+                    <span>Space</span><strong>O(n)</strong>
+                </div>
+            </article>
+
+            <article class="complexity-card">
+                <div class="complexity-card-top">
+                    <span class="complexity-number">04</span>
+                    <span class="complexity-symbol">MT</span>
+                </div>
+                <h3>Item Matching</h3>
+                <p>Finds possible matches using category-based filtering.</p>
+                <div class="complexity-detail">
+                    <span>Average category lookup</span><strong>O(1)</strong>
+                    <span>Candidate filtering</span><strong>O(k)</strong>
+                    <span>Output space</span><strong>O(k)</strong>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+    <div class="performance-footer-note">
+        <strong>Project methodology</strong>
+        <p>
+            Benchmarks use synthetic records with input sizes of 50, 100 and 500.
+            Theoretical complexity describes expected algorithm growth, while measured
+            execution time depends on the test environment.
+        </p>
+    </div>
+
+</section>
+
+{% endblock %}

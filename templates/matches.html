@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block title %}Potential matches · CampusFind{% endblock %}{% block content %}
+<div class="page-title"><p class="eyebrow">RULE-BASED MATCHING</p><h1>Potential matches</h1><p>For: <b>{{ item.name }}</b> · {{ item.category }} · {{ item.location }}</p></div>
+<div class="notice">Suggestions are heuristic candidates, not proof of ownership. A reviewer must verify every claim before an item is marked returned.</div>
+{% for match in suggestions %}<article class="match-card"><div><span class="tag found">FOUND ITEM</span><h3>{{ match.item.name }}</h3><p>{{ match.item.category }} · {{ match.item.location }} · {{ match.item.date }}</p><small>Why suggested: {{ match.reasons|join(', ') }}</small></div><b>Score {{ match.score }}</b></article>{% else %}<div class="empty">No potential matches found for this report.</div>{% endfor %}{% endblock %}
