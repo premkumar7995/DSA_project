@@ -10,6 +10,14 @@
 
 ---
 
+Live Application URL:
+https://dsa-project.ethiodeploy.app 
+
+GitHub Repository: 
+https://github.com/premkumar7995/DSA_project
+
+
+
 ## 1. Project Overview
 
 CampusFind is a web-based Lost and Found Management System designed to help students and campus members report, search, and recover lost belongings within a university campus.
@@ -294,8 +302,7 @@ They include:
 ## 14. Live Project
 
 **Live Application URL:**
-
- 
+https://dsa-project.ethiodeploy.app 
 
 **GitHub Repository:**  
 https://github.com/premkumar7995/DSA_project
