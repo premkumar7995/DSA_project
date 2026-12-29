@@ -11,7 +11,7 @@
 ---
 
 Live Application URL:
-https://dsa-project.ethiodeploy.app 
+https://dsa-project-muzh.onrender.com
 
 GitHub Repository: 
 https://github.com/premkumar7995/DSA_project
@@ -302,7 +302,7 @@ They include:
 ## 14. Live Project
 
 **Live Application URL:**
-https://dsa-project.ethiodeploy.app 
+https://dsa-project-muzh.onrender.com
 
 **GitHub Repository:**  
 https://github.com/premkumar7995/DSA_project
